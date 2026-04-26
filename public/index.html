@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="cocoé（ココエ）は岐阜市のスイーツカフェ。プロのパティシエによる手作りスイーツ＆ドリンク、店内ライブ、地域イベント、子育て家族が集う居場所カフェです。">
+  <meta name="keywords" content="cocoé,ココエ,カフェ,岐阜市,スイーツ,パティシエ,ライブ,子育て,発達障害,地域">
+  <meta property="og:title" content="cocoé（ココエ）| 岐阜市のスイーツカフェ">
+  <meta property="og:description" content="ここから始まる、やさしい時間。プロの味 × 地域のつながりを楽しむカフェ">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:type" content="website">
+  <title>cocoé（ココエ）| 岐阜市のスイーツカフェ</title>
+
+  <!-- Tailwind CSS v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- Google Fonts: Noto Sans JP + Klee One -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-primary: #7c5c3e;
+      --color-primary-light: #a07854;
+      --color-accent: #7ab394;
+      --color-soft: #faf6ee;
+      --color-warm: #f2d4c2;
+      --color-dark: #3d2b1f;
+      --font-sans: 'Noto Sans JP', sans-serif;
+      --font-display: 'Klee One', cursive;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+    }
+
+    .font-display { font-family: var(--font-display); }
+
+    /* Navbar transition */
+    #navbar {
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+    }
+    #navbar.scrolled .nav-link {
+      color: #3d2b1f;
+    }
+    #navbar.scrolled .nav-link:hover {
+      color: #7c5c3e;
+    }
+    #navbar.scrolled .nav-logo img {
+      filter: none;
+    }
+    #navbar.scrolled .nav-logo-text {
+      color: #7c5c3e !important;
+    }
+
+    /* Tab system */
+    .tab-btn { transition: background 0.2s, color 0.2s; }
+    .tab-btn.active {
+      background: #7c5c3e;
+      color: white;
+      border-color: #7c5c3e;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; }
+
+    /* Form focus */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #7c5c3e;
+      box-shadow: 0 0 0 3px rgba(124, 92, 62, 0.12);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-aos] { opacity: 1 !important; transform: none !important; }
+      .animate__animated { animation-duration: 0.01ms !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-[#faf6ee] text-[#3d2b1f]">
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50" aria-label="グローバルナビゲーション">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#home" class="nav-logo flex items-center gap-2 shrink-0">
+          <img src="assets/images/logo.png"
+               alt="cocoé"
+               class="h-10 w-auto drop-shadow"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="nav-logo-text font-display text-2xl text-white" style="display:none">cocoé</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <ul class="hidden lg:flex items-center gap-5 text-sm">
+          <li><a href="#concept"  class="nav-link text-white/90 hover:text-white font-medium transition-colors">コンセプト</a></li>
+          <li><a href="#news"     class="nav-link text-white/90 hover:text-white font-medium transition-colors">イベント</a></li>
+          <li><a href="#menu"     class="nav-link text-white/90 hover:text-white font-medium transition-colors">メニュー</a></li>
+          <li><a href="#space"    class="nav-link text-white/90 hover:text-white font-medium transition-colors">店内紹介</a></li>
+          <li><a href="#owner"    class="nav-link text-white/90 hover:text-white font-medium transition-colors">オーナー</a></li>
+          <li><a href="#access"   class="nav-link text-white/90 hover:text-white font-medium transition-colors">アクセス</a></li>
+          <li>
+            <a href="#contact"
+               class="bg-[#7c5c3e] text-white px-5 py-2 rounded-full font-medium hover:bg-[#a07854] transition-colors">
+              お問い合わせ
+            </a>
+          </li>
+        </ul>
+
+        <!-- Hamburger (mobile) -->
+        <button id="mobile-menu-btn"
+                class="lg:hidden p-2 text-white rounded-lg hover:bg-white/15 transition-colors"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="メニューを開く">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mobile-menu"
+         class="hidden lg:hidden bg-white/96 backdrop-blur-md border-t border-[#7c5c3e]/10"
+         role="menu">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+        <a href="#concept"  class="mobile-nav-link text-[#3d2b1f] font-medium py-3 border-b border-gray-100 hover:text-[#7c5c3e] transition-colors">コンセプト</a>
+        <a href="#news"     class="mobile-nav-link text-[#3d2b1f] font-medium py-3 border-b border-gray-100 hover:text-[#7c5c3e] transition-colors">イベント</a>
+        <a href="#menu"     class="mobile-nav-link text-[#3d2b1f] font-medium py-3 border-b border-gray-100 hover:text-[#7c5c3e] transition-colors">メニュー</a>
+        <a href="#space"    class="mobile-nav-link text-[#3d2b1f] font-medium py-3 border-b border-gray-100 hover:text-[#7c5c3e] transition-colors">店内紹介</a>
+        <a href="#owner"    class="mobile-nav-link text-[#3d2b1f] font-medium py-3 border-b border-gray-100 hover:text-[#7c5c3e] transition-colors">オーナー</a>
+        <a href="#access"   class="mobile-nav-link text-[#3d2b1f] font-medium py-3 border-b border-gray-100 hover:text-[#7c5c3e] transition-colors">アクセス</a>
+        <a href="#contact"  class="mobile-nav-link mt-2 text-center bg-[#7c5c3e] text-white py-3 rounded-xl font-medium hover:bg-[#a07854] transition-colors">お問い合わせ</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="home" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=85"
+           alt="cocoé カフェの温かな雰囲気"
+           class="w-full h-full object-cover"
+           fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#3d2b1f]/65 via-[#3d2b1f]/40 to-[#3d2b1f]/75"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center text-white px-6 max-w-4xl mx-auto pt-20">
+      <!-- Logo -->
+      <div class="mb-8 animate__animated animate__fadeInDown">
+        <img src="assets/images/logo.png"
+             alt="cocoé"
+             class="h-28 sm:h-36 w-auto mx-auto drop-shadow-xl"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <p class="font-display text-7xl text-white drop-shadow-xl" style="display:none">cocoé</p>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 animate__animated animate__fadeInUp animate__delay-1s leading-relaxed drop-shadow">
+        ここから始まる、やさしい時間。
+      </h1>
+      <p class="text-lg sm:text-xl text-white/90 mb-2 animate__animated animate__fadeInUp animate__delay-1s">
+        とびきりのスイーツと音楽を、街のまんなかで。
+      </p>
+      <p class="text-sm sm:text-base text-white/65 mb-12 animate__animated animate__fadeInUp animate__delay-1s">
+        〜プロの味 × 地域のつながりを楽しむカフェ〜
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate__animated animate__fadeInUp animate__delay-2s">
+        <a href="#menu"
+           class="bg-[#7c5c3e] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#a07854] transition-all hover:scale-105 shadow-lg shadow-black/30">
+          メニューを見る
+        </a>
+        <a href="#access"
+           class="bg-white/15 backdrop-blur-sm text-white border border-white/40 px-8 py-3.5 rounded-full font-medium hover:bg-white/25 transition-all hover:scale-105">
+          アクセス情報
+        </a>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-60">
+        <i data-lucide="chevrons-down" class="w-7 h-7 text-white"></i>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONCEPT
+  ============================================================ -->
+  <section id="concept" class="py-20 lg:py-28 bg-[#faf6ee]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <span class="text-[#7c5c3e] font-medium text-xs tracking-[0.2em] uppercase">Our Concept</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 text-[#3d2b1f]">cocoé のこだわり</h2>
+        <p class="mt-4 text-[#3d2b1f]/60 max-w-xl mx-auto text-sm">「どんなお店？」という疑問に、正直にお答えします。</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- 1 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-12 h-12 bg-[#f2d4c2] rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="cake-slice" class="w-6 h-6 text-[#7c5c3e]"></i>
+          </div>
+          <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-2">本格スイーツ＆ドリンク</h3>
+          <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">プロのパティシエが手がけるスペシャルドリンク＆手作りオリジナルスイーツ。素材へのこだわりが一杯に宿ります。</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="60">
+          <div class="w-12 h-12 bg-[#7ab394]/15 rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-6 h-6 text-[#7ab394]"></i>
+          </div>
+          <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-2">誰もがくつろげる空間</h3>
+          <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">子どもからお年寄り、ファミリー、カップルまで幅広い層が対象。ゆったりとしたひとときをお届けします。</p>
+        </div>
+
+        <!-- 3 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="120">
+          <div class="w-12 h-12 bg-[#7c5c3e]/10 rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="dumbbell" class="w-6 h-6 text-[#7c5c3e]"></i>
+          </div>
+          <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-2">スポーツ後の休憩に</h3>
+          <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">隣接のテニススクール・フットサル場のスタッフやお客様の交流＆休憩サロンとして気軽にどうぞ。</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="180">
+          <div class="w-12 h-12 bg-[#f2d4c2] rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="baby" class="w-6 h-6 text-[#7c5c3e]"></i>
+          </div>
+          <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-2">児童デイの親子も安心</h3>
+          <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">隣接する児童デイサービスのスタッフや、ご利用のパパ・ママが気軽に立ち寄れる交流サロンです。</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-12 h-12 bg-[#7ab394]/15 rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="music" class="w-6 h-6 text-[#7ab394]"></i>
+          </div>
+          <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-2">ライブ＆オープンマイク</h3>
+          <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">店内ステージで定期ライブ・オープンマイクを開催。音楽好きが集い、つながれる場です。</p>
+        </div>
+
+        <!-- 6 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1" data-aos="fade-up" data-aos-delay="60">
+          <div class="w-12 h-12 bg-[#7c5c3e]/10 rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="calendar-heart" class="w-6 h-6 text-[#7c5c3e]"></i>
+          </div>
+          <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-2">地域密着イベント</h3>
+          <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">花火・盆踊り・水遊び・流しそうめん・自治会など地域と連携。にぎわいの場を目指します。</p>
+        </div>
+
+        <!-- 7 — full width on sm, spans 2 on lg -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 sm:col-span-2" data-aos="fade-up" data-aos-delay="120">
+          <div class="w-12 h-12 bg-[#f2d4c2] rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="heart-handshake" class="w-6 h-6 text-[#7c5c3e]"></i>
+          </div>
+          <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-2">みんなの居場所として</h3>
+          <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">発達障害のあるお子さまを育てるファミリーの交流サロンとしても開放しています。オーナー自身も当事者ママ。「泣いても、動き回っても、OK です」という想いで、どなたでも気兼ねなくお越しください。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       NEWS / EVENT
+  ============================================================ -->
+  <section id="news" class="py-20 lg:py-28 bg-[#7c5c3e]/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <span class="text-[#7c5c3e] font-medium text-xs tracking-[0.2em] uppercase">News &amp; Events</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 text-[#3d2b1f]">イベント・お知らせ</h2>
+        <p class="mt-4 text-[#3d2b1f]/60 max-w-xl mx-auto text-sm">「今」行きたくなる情報をお届けします。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
+        <!-- Card 1 -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="0">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80"
+                 alt="夜カフェライブ"
+                 class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy" decoding="async">
+            <span class="absolute top-3 left-3 bg-[#7c5c3e] text-white text-xs px-3 py-1 rounded-full font-medium">ライブ</span>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-[#3d2b1f]/50 mb-1">2025年7月21日（日）</p>
+            <h3 class="font-display text-lg font-semibold text-[#3d2b1f] mb-2">夜カフェライブ開催！</h3>
+            <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">ステージで生演奏をBGMに、特別なひとときを。出演者・詳細は近日公開予定。</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="80">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80"
+                 alt="夏限定パフェ"
+                 class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy" decoding="async">
+            <span class="absolute top-3 left-3 bg-[#f2d4c2] text-[#7c5c3e] text-xs px-3 py-1 rounded-full font-medium">季節限定</span>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-[#3d2b1f]/50 mb-1">2025年7月〜</p>
+            <h3 class="font-display text-lg font-semibold text-[#3d2b1f] mb-2">夏限定かき氷パフェ登場！</h3>
+            <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">パティシエが考案した特製かき氷パフェ。この夏だけのスペシャルメニューです。</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="160">
+          <div class="relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80"
+                 alt="花火大会特別営業"
+                 class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy" decoding="async">
+            <span class="absolute top-3 left-3 bg-[#7ab394]/25 text-[#7ab394] text-xs px-3 py-1 rounded-full font-medium border border-[#7ab394]/40">地域イベント</span>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-[#3d2b1f]/50 mb-1">2025年8月3日（日）</p>
+            <h3 class="font-display text-lg font-semibold text-[#3d2b1f] mb-2">花火大会 夜カフェ特別営業</h3>
+            <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">花火大会に合わせた夜の特別営業。特別メニューでお楽しみください。</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center" data-aos="fade-up">
+        <a href="#contact"
+           class="inline-flex items-center gap-2 bg-[#7c5c3e] text-white px-8 py-3.5 rounded-full font-medium hover:bg-[#a07854] transition-all hover:scale-105 shadow-md shadow-[#7c5c3e]/20">
+          <i data-lucide="mic-2" class="w-4 h-4"></i>
+          オープンマイク出演者募集中
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MENU
+  ============================================================ -->
+  <section id="menu" class="py-20 lg:py-28 bg-[#faf6ee]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10" data-aos="fade-up">
+        <span class="text-[#7c5c3e] font-medium text-xs tracking-[0.2em] uppercase">Menu</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 text-[#3d2b1f]">メニュー</h2>
+        <p class="mt-4 text-[#3d2b1f]/60 max-w-xl mx-auto text-sm">プロのパティシエが手がけた、とっておきのスイーツとドリンク。</p>
+      </div>
+
+      <!-- Popular TOP 3 -->
+      <div class="mb-14" data-aos="fade-up">
+        <h3 class="font-display text-xl text-center text-[#7c5c3e] mb-6 tracking-wide">✦ 人気 TOP 3</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+          <div class="relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 group">
+            <span class="absolute top-3 left-3 z-10 bg-[#7c5c3e] text-white text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center shadow">1</span>
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80"
+                 alt="ベリーのレアチーズケーキ"
+                 class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy" decoding="async">
+            <div class="p-4">
+              <h4 class="font-display font-semibold text-[#3d2b1f]">ベリーのレアチーズケーキ</h4>
+              <p class="text-xs text-[#3d2b1f]/55 mt-1 leading-relaxed">旬のベリーをたっぷり使ったパティシエ渾身の一品</p>
+              <p class="text-[#7c5c3e] font-semibold mt-2 text-sm">¥ ○○○</p>
+            </div>
+          </div>
+
+          <div class="relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 group">
+            <span class="absolute top-3 left-3 z-10 bg-[#7c5c3e]/80 text-white text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center shadow">2</span>
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80"
+                 alt="自家製ジンジャーラテ"
+                 class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy" decoding="async">
+            <div class="p-4">
+              <h4 class="font-display font-semibold text-[#3d2b1f]">自家製ジンジャーラテ</h4>
+              <p class="text-xs text-[#3d2b1f]/55 mt-1 leading-relaxed">からだの芯からあたたまる手作りジンジャーシロップ</p>
+              <p class="text-[#7c5c3e] font-semibold mt-2 text-sm">¥ ○○○</p>
+            </div>
+          </div>
+
+          <div class="relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all hover:-translate-y-1 group">
+            <span class="absolute top-3 left-3 z-10 bg-[#7c5c3e]/60 text-white text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center shadow">3</span>
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80"
+                 alt="チョコレートタルト"
+                 class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy" decoding="async">
+            <div class="p-4">
+              <h4 class="font-display font-semibold text-[#3d2b1f]">チョコレートタルト</h4>
+              <p class="text-xs text-[#3d2b1f]/55 mt-1 leading-relaxed">ビターなチョコと香ばしいタルト生地の絶妙バランス</p>
+              <p class="text-[#7c5c3e] font-semibold mt-2 text-sm">¥ ○○○</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tab navigation -->
+      <div data-aos="fade-up">
+        <div class="flex flex-wrap gap-2 justify-center mb-8" role="tablist" aria-label="メニューカテゴリ">
+          <button class="tab-btn active px-5 py-2 rounded-full text-sm font-medium border border-[#7c5c3e]"
+                  data-tab="sweets" role="tab" aria-selected="true">季節のスイーツ</button>
+          <button class="tab-btn px-5 py-2 rounded-full text-sm font-medium border border-[#7c5c3e]/30 text-[#7c5c3e] hover:border-[#7c5c3e]"
+                  data-tab="classic" role="tab" aria-selected="false">定番</button>
+          <button class="tab-btn px-5 py-2 rounded-full text-sm font-medium border border-[#7c5c3e]/30 text-[#7c5c3e] hover:border-[#7c5c3e]"
+                  data-tab="drinks" role="tab" aria-selected="false">ドリンク</button>
+          <button class="tab-btn px-5 py-2 rounded-full text-sm font-medium border border-[#7c5c3e]/30 text-[#7c5c3e] hover:border-[#7c5c3e]"
+                  data-tab="kids" role="tab" aria-selected="false">こども・アレルゲン</button>
+          <button class="tab-btn px-5 py-2 rounded-full text-sm font-medium border border-[#7c5c3e]/30 text-[#7c5c3e] hover:border-[#7c5c3e]"
+                  data-tab="takeout" role="tab" aria-selected="false">テイクアウト</button>
+        </div>
+
+        <!-- Tab: Sweets -->
+        <div id="tab-sweets" class="tab-content active grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=400&q=80" alt="季節のパフェ" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">季節のパフェ</p><p class="text-xs text-[#3d2b1f]/50 mt-1">期間限定</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="季節のケーキ" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">季節のケーキ</p><p class="text-xs text-[#3d2b1f]/50 mt-1">期間限定</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" alt="手作りかき氷" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">手作りかき氷</p><p class="text-xs text-[#3d2b1f]/50 mt-1">夏季限定</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=400&q=80" alt="フルーツタルト" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">フルーツタルト</p><p class="text-xs text-[#3d2b1f]/50 mt-1">旬素材使用</p></div>
+          </div>
+        </div>
+
+        <!-- Tab: Classic -->
+        <div id="tab-classic" class="tab-content grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="チーズケーキ" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">ニューヨークチーズケーキ</p><p class="text-xs text-[#3d2b1f]/50 mt-1">定番人気</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80" alt="ガトーショコラ" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">ガトーショコラ</p><p class="text-xs text-[#3d2b1f]/50 mt-1">定番人気</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80" alt="マカロン" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">手作りマカロン</p><p class="text-xs text-[#3d2b1f]/50 mt-1">定番人気</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=400&q=80" alt="プリン" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">とろとろプリン</p><p class="text-xs text-[#3d2b1f]/50 mt-1">定番人気</p></div>
+          </div>
+        </div>
+
+        <!-- Tab: Drinks -->
+        <div id="tab-drinks" class="tab-content grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="ジンジャーラテ" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">自家製ジンジャーラテ</p><p class="text-xs text-[#3d2b1f]/50 mt-1">温・冷あり</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" alt="スムージー" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">フルーツスムージー</p><p class="text-xs text-[#3d2b1f]/50 mt-1">季節で変わる</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1514362453360-8f94243c9996?w=400&q=80" alt="ハーブティー" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">ハーブティー</p><p class="text-xs text-[#3d2b1f]/50 mt-1">ノンカフェイン</p></div>
+          </div>
+          <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" alt="クリームソーダ" class="w-full h-32 object-cover" loading="lazy" decoding="async">
+            <div class="p-3"><p class="font-display text-sm font-semibold">クリームソーダ</p><p class="text-xs text-[#3d2b1f]/50 mt-1">カラフル映え</p></div>
+          </div>
+        </div>
+
+        <!-- Tab: Kids / Allergen -->
+        <div id="tab-kids" class="tab-content grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="baby" class="w-5 h-5 text-[#7c5c3e]"></i>
+              <h3 class="font-display text-base font-semibold">こどもメニュー</h3>
+            </div>
+            <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">小さなお子さまにも安心して楽しんでいただけるメニューをご用意。甘さ控えめ、サイズも小さめ。詳細は店頭でお尋ねください。</p>
+            <span class="inline-block mt-3 bg-[#f2d4c2] text-[#7c5c3e] text-xs px-3 py-1 rounded-full">キッズサイズあり</span>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-[#7ab394]"></i>
+              <h3 class="font-display text-base font-semibold">アレルゲン対応</h3>
+            </div>
+            <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">主要アレルゲン（小麦・乳・卵・ナッツ類など）の含有情報を明示しています。アレルギーのあるお客様はご注文の際にスタッフへお申し付けください。個別対応もご相談可能です。</p>
+            <span class="inline-block mt-3 bg-[#7ab394]/20 text-[#7ab394] text-xs px-3 py-1 rounded-full">個別対応相談可</span>
+          </div>
+        </div>
+
+        <!-- Tab: Takeout -->
+        <div id="tab-takeout" class="tab-content grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm flex gap-4">
+            <div class="w-11 h-11 bg-[#f2d4c2] rounded-full flex items-center justify-center shrink-0">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-[#7c5c3e]"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-base font-semibold mb-2">テイクアウト対応</h3>
+              <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">スイーツ・ドリンクのテイクアウトに対応しています。手土産にもどうぞ。詳細は店頭またはお電話でご確認ください。</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-sm flex gap-4">
+            <div class="w-11 h-11 bg-[#7ab394]/15 rounded-full flex items-center justify-center shrink-0">
+              <i data-lucide="package" class="w-5 h-5 text-[#7ab394]"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-base font-semibold mb-2">ギフトBOX</h3>
+              <p class="text-xs text-[#3d2b1f]/65 leading-relaxed">大切な方へのプレゼントに。ボックス入りのスイーツセットをご用意できます（要事前ご相談）。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SPACE
+  ============================================================ -->
+  <section id="space" class="py-20 lg:py-28 bg-[#f2d4c2]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <span class="text-[#7c5c3e] font-medium text-xs tracking-[0.2em] uppercase">Our Space</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 text-[#3d2b1f]">店内・設備紹介</h2>
+        <p class="mt-4 text-[#3d2b1f]/60 max-w-xl mx-auto text-sm">ゆったりくつろげる空間で、特別なひとときを。</p>
+      </div>
+
+      <!-- Photo mosaic -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-12" data-aos="fade-up">
+        <div class="md:row-span-2 rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80"
+               alt="ゆったりしたソファ席"
+               class="w-full h-full object-cover min-h-52 hover:scale-105 transition-transform duration-500"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=600&q=80"
+               alt="キッズスペース"
+               class="w-full h-52 object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80"
+               alt="店内ステージ・ライブ"
+               class="w-full h-52 object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=600&q=80"
+               alt="テラス席"
+               class="w-full h-52 object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80"
+               alt="カフェ内観"
+               class="w-full h-52 object-cover hover:scale-105 transition-transform duration-500"
+               loading="lazy" decoding="async">
+        </div>
+      </div>
+
+      <!-- Facility badges -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-12" data-aos="fade-up">
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="wifi" class="w-5 h-5 text-[#7ab394] shrink-0"></i>
+          <span class="text-sm font-medium">Wi-Fi 完備</span>
+        </div>
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="zap" class="w-5 h-5 text-[#7ab394] shrink-0"></i>
+          <span class="text-sm font-medium">電源コンセント</span>
+        </div>
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="baby" class="w-5 h-5 text-[#7c5c3e] shrink-0"></i>
+          <span class="text-sm font-medium">ベビーチェア</span>
+        </div>
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="accessibility" class="w-5 h-5 text-[#7c5c3e] shrink-0"></i>
+          <span class="text-sm font-medium">バリアフリー</span>
+        </div>
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="smile" class="w-5 h-5 text-[#7c5c3e] shrink-0"></i>
+          <span class="text-sm font-medium">キッズスペース</span>
+        </div>
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="music-2" class="w-5 h-5 text-[#7ab394] shrink-0"></i>
+          <span class="text-sm font-medium">店内ステージ</span>
+        </div>
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="sun" class="w-5 h-5 text-[#7ab394] shrink-0"></i>
+          <span class="text-sm font-medium">テラス席</span>
+        </div>
+        <div class="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm">
+          <i data-lucide="sofa" class="w-5 h-5 text-[#7c5c3e] shrink-0"></i>
+          <span class="text-sm font-medium">ソファ席</span>
+        </div>
+      </div>
+
+      <!-- Usage scenes -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-aos="fade-up">
+        <div class="bg-[#7c5c3e]/8 rounded-2xl p-5 text-center">
+          <i data-lucide="users-round" class="w-8 h-8 text-[#7c5c3e] mx-auto mb-3"></i>
+          <h4 class="font-display font-semibold mb-1">ママ会・交流に</h4>
+          <p class="text-xs text-[#3d2b1f]/60 leading-relaxed">キッズスペースで子どもが遊ぶ間、ゆっくり話せる空間です。</p>
+        </div>
+        <div class="bg-[#7ab394]/10 rounded-2xl p-5 text-center">
+          <i data-lucide="heart" class="w-8 h-8 text-[#7ab394] mx-auto mb-3"></i>
+          <h4 class="font-display font-semibold mb-1">カップルに</h4>
+          <p class="text-xs text-[#3d2b1f]/60 leading-relaxed">落ち着いた雰囲気でゆっくりと。テラス席も人気です。</p>
+        </div>
+        <div class="bg-[#f2d4c2]/50 rounded-2xl p-5 text-center">
+          <i data-lucide="dumbbell" class="w-8 h-8 text-[#7c5c3e] mx-auto mb-3"></i>
+          <h4 class="font-display font-semibold mb-1">スポーツ後に</h4>
+          <p class="text-xs text-[#3d2b1f]/60 leading-relaxed">テニス・フットサルで汗をかいた後のご褒美スイーツ。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       OWNER
+  ============================================================ -->
+  <section id="owner" class="py-20 lg:py-28 bg-[#faf6ee]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <span class="text-[#7c5c3e] font-medium text-xs tracking-[0.2em] uppercase">About Owner</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 text-[#3d2b1f]">オーナー紹介</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+
+        <!-- Sidebar -->
+        <div data-aos="fade-right">
+          <div class="bg-white rounded-2xl p-6 shadow-sm lg:sticky lg:top-24">
+            <div class="w-28 h-28 rounded-full overflow-hidden mx-auto mb-4 bg-[#f2d4c2]/40 flex items-center justify-center ring-4 ring-[#f2d4c2]">
+              <img src="assets/images/owner-portrait.jpg"
+                   alt="オーナー 有我みゆき"
+                   class="w-full h-full object-cover"
+                   style="object-position: 72% 18%"
+                   loading="lazy" decoding="async">
+            </div>
+            <h3 class="font-display text-xl font-semibold text-center text-[#3d2b1f] mb-0.5">有我 みゆき</h3>
+            <p class="text-xs text-center text-[#7c5c3e] mb-5">Miyuki Ariga</p>
+            <div class="space-y-2.5 text-sm text-[#3d2b1f]/70">
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#7c5c3e] mt-0.5 shrink-0"></i>
+                <span>愛媛県松山市出身</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-[#7c5c3e] mt-0.5 shrink-0"></i>
+                <span>広島市ビジネス専門学校 パティシエ科</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="trophy" class="w-4 h-4 text-[#7c5c3e] mt-0.5 shrink-0"></i>
+                <span>趣味：フットサル（週2回）</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="heart" class="w-4 h-4 text-[#7c5c3e] mt-0.5 shrink-0"></i>
+                <span>2人の息子のママ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story -->
+        <div class="lg:col-span-2" data-aos="fade-left">
+          <p class="text-xs font-medium text-[#7c5c3e] tracking-widest mb-3">最後の昭和生まれ、スイーツと人の「居場所」をつくる人。</p>
+          <h3 class="font-display text-2xl sm:text-3xl font-semibold text-[#3d2b1f] mb-6 leading-relaxed">
+            「こんな場所があったら<br class="hidden sm:block">いいのに」を、<br>自分でつくりました。
+          </h3>
+
+          <div class="space-y-4 text-sm text-[#3d2b1f]/75 leading-relaxed mb-8">
+            <p>こんにちは。cocoé オーナーの有我（ありが）みゆきです。愛媛県松山市出身、現在は岐阜市で夫・二人の息子・義父と暮らしています。</p>
+            <p>広島のパティシエ専門学校を卒業後、スイーツ店での修業、障害福祉サービスB型事業所でのカフェ・スイーツ作り、幼稚園の給食調理員など、さまざまな「人と食をつなぐ仕事」を経験してきました。夫とは松山でフットサルをしていた頃に知り合い、岐阜へ。</p>
+            <p>発達障害のある次男の子育てをしながら、ずっと「こんな場所があったら」と思い描いてきた空間を、ついに自分の手でつくることにしました。このカフェは、ただのスイーツ屋さんではありません。隣接する施設で過ごす親子の休憩場所として、音楽好きが集うステージとして、子育て中のパパ・ママが肩の力を抜ける場所として。</p>
+          </div>
+
+          <!-- Quote -->
+          <blockquote class="border-l-4 border-[#7c5c3e] pl-6 py-3 bg-[#f2d4c2]/30 rounded-r-2xl mb-8">
+            <p class="font-display text-base sm:text-lg text-[#7c5c3e] leading-relaxed">"泣いても、動き回っても、OK です。</p>
+            <p class="font-display text-base sm:text-lg text-[#7c5c3e] leading-relaxed">ママもパパも、ひと息ついてください。"</p>
+          </blockquote>
+
+          <!-- Career -->
+          <h4 class="font-display text-base font-semibold text-[#3d2b1f] mb-4">経歴</h4>
+          <div class="space-y-3">
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-[#7c5c3e] rounded-full mt-2 shrink-0"></div>
+              <p class="text-sm text-[#3d2b1f]/70">松山市立松山高校卒業</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-[#7c5c3e] rounded-full mt-2 shrink-0"></div>
+              <p class="text-sm text-[#3d2b1f]/70">広島市ビジネス専門学校 パティシエ科修了</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-[#7c5c3e] rounded-full mt-2 shrink-0"></div>
+              <p class="text-sm text-[#3d2b1f]/70">松山市のスイーツ店にて修業・接客経験</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-[#7c5c3e] rounded-full mt-2 shrink-0"></div>
+              <p class="text-sm text-[#3d2b1f]/70">障害福祉サービスB型事業所（カフェ部門）に勤務 — 障害のある方とスイーツ作りを共に</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-[#7c5c3e] rounded-full mt-2 shrink-0"></div>
+              <p class="text-sm text-[#3d2b1f]/70">幼稚園 給食調理員として子どもたちの「食」と向き合う</p>
+            </div>
+            <div class="flex gap-3 items-start">
+              <div class="w-2 h-2 bg-[#7ab394] rounded-full mt-2 shrink-0"></div>
+              <p class="text-sm text-[#3d2b1f]/70 font-medium">cocoé オープン（岐阜市）</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Family photo — full-width strip -->
+      <div class="mt-14 rounded-2xl overflow-hidden shadow-md" data-aos="fade-up">
+        <div class="relative">
+          <img src="assets/images/owner-family.jpg"
+               alt="有我家族。夫と2人の息子と一緒に"
+               class="w-full h-64 sm:h-80 object-cover"
+               style="object-position: center 30%"
+               loading="lazy" decoding="async">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#3d2b1f]/55 via-transparent to-transparent"></div>
+          <p class="absolute bottom-5 left-6 font-display text-white text-base sm:text-lg drop-shadow">
+            家族みんなで、この街で根を張っていきます。
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ACCESS
+  ============================================================ -->
+  <section id="access" class="py-20 lg:py-28 bg-[#7c5c3e]/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <span class="text-[#7c5c3e] font-medium text-xs tracking-[0.2em] uppercase">Access &amp; Info</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 text-[#3d2b1f]">アクセス・ご利用案内</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+        <!-- Map placeholder -->
+        <div data-aos="fade-right">
+          <div class="w-full h-72 sm:h-96 bg-white rounded-2xl overflow-hidden shadow-sm flex items-center justify-center border-2 border-dashed border-[#7c5c3e]/20">
+            <div class="text-center text-[#3d2b1f]/40 px-6">
+              <i data-lucide="map" class="w-14 h-14 mx-auto mb-3 text-[#7c5c3e]/30"></i>
+              <p class="font-display text-lg text-[#3d2b1f]/50">Google Map</p>
+              <p class="text-xs mt-1 text-[#3d2b1f]/40">住所確定後に埋め込み予定</p>
+              <span class="inline-block mt-3 bg-[#f2d4c2] text-[#7c5c3e] text-xs px-4 py-2 rounded-full font-medium">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info cards -->
+        <div class="space-y-4" data-aos="fade-left">
+
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-3 flex items-center gap-2">
+              <i data-lucide="clock" class="w-5 h-5 text-[#7c5c3e]"></i>
+              営業時間・定休日
+            </h3>
+            <div class="space-y-1.5 text-sm text-[#3d2b1f]/70">
+              <p><span class="font-medium">営業時間：</span><span class="text-[#7c5c3e] font-medium">準備中</span></p>
+              <p><span class="font-medium">定休日：</span><span class="text-[#7c5c3e] font-medium">準備中</span></p>
+              <p><span class="font-medium">予約：</span>お問い合わせフォームよりご相談ください</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-3 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-5 h-5 text-[#7c5c3e]"></i>
+              住所・アクセス
+            </h3>
+            <div class="space-y-1.5 text-sm text-[#3d2b1f]/70">
+              <p><span class="font-medium">住所：</span><span class="text-[#7c5c3e] font-medium">岐阜市（詳細準備中）</span></p>
+              <p><span class="font-medium">駐車場：</span>準備中</p>
+              <p><span class="font-medium">最寄り：</span>準備中</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="font-display text-base font-semibold text-[#3d2b1f] mb-3 flex items-center gap-2">
+              <i data-lucide="credit-card" class="w-5 h-5 text-[#7c5c3e]"></i>
+              お支払い・サービス
+            </h3>
+            <div class="space-y-1.5 text-sm text-[#3d2b1f]/70">
+              <p><span class="font-medium">支払い：</span>現金・各種キャッシュレス（詳細準備中）</p>
+              <p><span class="font-medium">テイクアウト：</span>対応</p>
+            </div>
+          </div>
+
+          <div class="bg-[#f2d4c2]/40 rounded-2xl p-5 flex gap-3 items-start">
+            <i data-lucide="info" class="w-5 h-5 text-[#7c5c3e] mt-0.5 shrink-0"></i>
+            <p class="text-xs text-[#3d2b1f]/70 leading-relaxed">隣接のテニススクール・フットサル場・児童デイサービスをご利用の方向けの特典を準備中です。詳細はお問い合わせください。</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact" class="py-20 lg:py-28 bg-[#faf6ee]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <span class="text-[#7c5c3e] font-medium text-xs tracking-[0.2em] uppercase">Contact</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 text-[#3d2b1f]">お問い合わせ</h2>
+        <p class="mt-4 text-[#3d2b1f]/60 max-w-lg mx-auto text-sm">ご予約・取材・ライブ出演希望など、お気軽にどうぞ。</p>
+      </div>
+
+      <!-- SNS links -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
+        <a href="#" class="flex items-center gap-2 bg-white rounded-full px-5 py-2.5 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 text-sm font-medium text-[#3d2b1f]/80">
+          <i data-lucide="instagram" class="w-4 h-4 text-[#7c5c3e]"></i>Instagram
+        </a>
+        <a href="#" class="flex items-center gap-2 bg-white rounded-full px-5 py-2.5 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 text-sm font-medium text-[#3d2b1f]/80">
+          <i data-lucide="message-circle" class="w-4 h-4 text-[#7ab394]"></i>LINE
+        </a>
+        <a href="#" class="flex items-center gap-2 bg-white rounded-full px-5 py-2.5 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 text-sm font-medium text-[#3d2b1f]/80">
+          <i data-lucide="facebook" class="w-4 h-4 text-[#7c5c3e]"></i>Facebook
+        </a>
+      </div>
+
+      <!-- Form -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm" data-aos="fade-up">
+
+        <form id="contact-form" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label for="name" class="block text-sm font-medium text-[#3d2b1f]/80 mb-1.5">
+                お名前 <span class="text-red-400">*</span>
+              </label>
+              <input type="text" id="name" name="name" required
+                     class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm transition-all"
+                     placeholder="有我 みゆき">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-[#3d2b1f]/80 mb-1.5">
+                メールアドレス <span class="text-red-400">*</span>
+              </label>
+              <input type="email" id="email" name="email" required
+                     class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm transition-all"
+                     placeholder="example@email.com">
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label for="inquiry-type" class="block text-sm font-medium text-[#3d2b1f]/80 mb-1.5">
+              お問い合わせ種別 <span class="text-red-400">*</span>
+            </label>
+            <select id="inquiry-type" name="type" required
+                    class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm transition-all bg-white">
+              <option value="">選択してください</option>
+              <option value="general">一般のお問い合わせ</option>
+              <option value="event">イベント予約</option>
+              <option value="live">ライブ出演希望</option>
+              <option value="press">取材のお申し込み</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+
+          <div class="mb-6">
+            <label for="message" class="block text-sm font-medium text-[#3d2b1f]/80 mb-1.5">
+              メッセージ <span class="text-red-400">*</span>
+            </label>
+            <textarea id="message" name="message" rows="5" required
+                      class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm transition-all resize-none"
+                      placeholder="お問い合わせ内容をご記入ください"></textarea>
+          </div>
+
+          <button type="submit"
+                  class="w-full bg-[#7c5c3e] text-white py-3.5 rounded-xl font-medium hover:bg-[#a07854] transition-all hover:scale-[1.01] shadow-md shadow-[#7c5c3e]/20">
+            送信する
+          </button>
+        </form>
+
+        <!-- Success message -->
+        <div id="form-success" class="hidden text-center py-10">
+          <div class="w-16 h-16 bg-[#7ab394]/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check-circle" class="w-8 h-8 text-[#7ab394]"></i>
+          </div>
+          <h3 class="font-display text-xl text-[#3d2b1f] mb-2">送信完了しました！</h3>
+          <p class="text-sm text-[#3d2b1f]/60">お問い合わせありがとうございます。数日以内にご連絡いたします。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="bg-[#3d2b1f] text-white/75 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div>
+          <img src="assets/images/logo.png"
+               alt="cocoé"
+               class="h-12 w-auto mb-3 brightness-200 opacity-90"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <p class="font-display text-2xl text-white hidden" style="display:none">cocoé</p>
+          <p class="text-xs text-white/50 mt-2 leading-relaxed">ここから始まる、やさしい時間。<br>プロの味 × 地域のつながりを楽しむカフェ</p>
+          <div class="flex gap-2.5 mt-5">
+            <a href="#" aria-label="Instagram" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#7c5c3e] transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" aria-label="LINE" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#7ab394] transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+            <a href="#" aria-label="Facebook" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#7c5c3e] transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="#" aria-label="X (旧Twitter)" class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-[#7c5c3e] transition-colors">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Store info -->
+        <div>
+          <h4 class="font-display text-white font-semibold mb-4">店舗情報</h4>
+          <div class="space-y-2 text-sm text-white/55">
+            <p><span class="text-white/80">住所：</span>岐阜市（準備中）</p>
+            <p><span class="text-white/80">電話：</span>準備中</p>
+            <p><span class="text-white/80">営業時間：</span>準備中</p>
+            <p><span class="text-white/80">定休日：</span>準備中</p>
+          </div>
+        </div>
+
+        <!-- Sitemap -->
+        <div>
+          <h4 class="font-display text-white font-semibold mb-4">サイトマップ</h4>
+          <ul class="space-y-2 text-sm text-white/55 columns-2">
+            <li><a href="#home"    class="hover:text-white transition-colors">ホーム</a></li>
+            <li><a href="#concept" class="hover:text-white transition-colors">コンセプト</a></li>
+            <li><a href="#news"    class="hover:text-white transition-colors">イベント</a></li>
+            <li><a href="#menu"    class="hover:text-white transition-colors">メニュー</a></li>
+            <li><a href="#space"   class="hover:text-white transition-colors">店内紹介</a></li>
+            <li><a href="#owner"   class="hover:text-white transition-colors">オーナー</a></li>
+            <li><a href="#access"  class="hover:text-white transition-colors">アクセス</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">お問い合わせ</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/35">
+        <p>© cocoé 2025 All rights reserved.</p>
+        <a href="#" class="hover:text-white/60 transition-colors">プライバシーポリシー</a>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@0.536.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    /* ---- Init ---- */
+    AOS.init({ duration: 650, once: true, offset: 70 });
+    lucide.createIcons();
+
+    /* ---- Navbar scroll ---- */
+    const navbar = document.getElementById('navbar');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          navbar.classList.toggle('scrolled', window.scrollY > 50);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    /* ---- Mobile menu ---- */
+    const mobileBtn  = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-label', isOpen ? 'メニューを開く' : 'メニューを閉じる');
+      mobileBtn.querySelector('[data-lucide]').setAttribute('data-lucide', isOpen ? 'menu' : 'x');
+      lucide.createIcons();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.setAttribute('aria-label', 'メニューを開く');
+        mobileBtn.querySelector('[data-lucide]').setAttribute('data-lucide', 'menu');
+        lucide.createIcons();
+      });
+    });
+
+    /* ---- Menu tabs ---- */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    /* ---- Contact form (mock) ---- */
+    const form    = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      form.style.display = 'none';
+      success.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
